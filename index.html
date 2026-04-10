@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian Amateur Roller Skating Academy | Visakhapatnam | IARSA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0d1b3e; --navy-mid: #112252;
+      --neon-cyan: #00d4ff; --neon-blue: #0080ff; --neon-purp: #7b2fff;
+      --green: #7cb518; --amber: #e5a823; --sky: #29b6f6;
+      --bg: #04090f; --bg2: #070f1a;
+      --card-bg: rgba(255,255,255,0.03);
+      --border: rgba(0,212,255,0.15); --border-hi: rgba(0,212,255,0.45);
+      --text: #dceaf5; --muted: #6b8fa3; --white: #ffffff;
+      --grad: linear-gradient(90deg,#00d4ff,#0080ff,#7b2fff);
+      --trans: 0.3s cubic-bezier(.4,0,.2,1);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.6; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--neon-blue); border-radius: 3px; }
+    a { text-decoration: none; color: inherit; }
+
+    /* TOP BAR */
+    #topbar {
+      background: var(--navy); padding: 8px 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'Rajdhani', sans-serif; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.05em; color: #a8c4d8; position: relative; z-index: 100;
+    }
+    #topbar::after { content:''; position:absolute; bottom:0;left:0;right:0; height:1px; background:var(--grad); opacity:.5; }
+    .topbar-phone { display:flex; align-items:center; gap:6px; }
+    .topbar-phone strong { color: var(--neon-cyan); }
+    .topbar-social { display:flex; gap:10px; }
+    .topbar-social a {
+      width:26px;height:26px; border:1px solid rgba(0,212,255,.25); border-radius:4px;
+      display:flex;align-items:center;justify-content:center; font-size:.72rem; color:#a8c4d8;
+      transition:all var(--trans);
+    }
+    .topbar-social a:hover { border-color:var(--neon-cyan);color:var(--neon-cyan);background:rgba(0,212,255,.08); }
+
+    /* NAV */
+    nav {
+      position:sticky; top:0; z-index:999;
+      background:rgba(4,9,15,.9); backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);
+      padding:0 5%; display:flex; align-items:center; justify-content:space-between; height:80px;
+      transition:var(--trans);
+    }
+    nav.scrolled { box-shadow:0 4px 30px rgba(0,212,255,.08); border-bottom-color:rgba(0,212,255,.3); }
+    .nav-logo { display:flex; align-items:center; gap:14px; }
+    .logo-badge {
+      width:62px;height:62px; border-radius:50%; background:var(--white);
+      display:flex;align-items:center;justify-content:center;
+      border:2px solid rgba(0,212,255,.3); box-shadow:0 0 20px rgba(0,212,255,.15);
+      overflow:hidden; flex-shrink:0;
+    }
+    .logo-badge svg { width:52px;height:52px; }
+    .logo-text .line1 { font-family:'Orbitron',sans-serif;font-size:.95rem;font-weight:700;color:var(--white);letter-spacing:.04em; }
+    .logo-text .line2 { font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:600;color:#e05050;font-style:italic; }
+    .logo-text .line3 { font-family:'Rajdhani',sans-serif;font-size:.62rem;font-weight:600;color:var(--muted);letter-spacing:.18em;text-transform:uppercase; }
+    .nav-links { display:flex;gap:2rem;list-style:none;align-items:center; }
+    .nav-links > li > a {
+      font-family:'Rajdhani',sans-serif;font-size:.82rem;font-weight:700;
+      letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+      transition:color var(--trans);position:relative;padding-bottom:2px;
+    }
+    .nav-links > li > a::after { content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--neon-cyan);transition:width var(--trans); }
+    .nav-links > li > a:hover, .nav-links > li > a.active { color:var(--neon-cyan); }
+    .nav-links > li > a:hover::after, .nav-links > li > a.active::after { width:100%; }
+    .has-drop { position:relative; }
+    .has-drop .drop {
+      position:absolute;top:calc(100% + 14px);left:0;
+      background:rgba(7,15,26,.97);border:1px solid var(--border);border-radius:8px;
+      padding:.5rem 0;min-width:155px;
+      opacity:0;pointer-events:none;transform:translateY(-8px);
+      transition:all var(--trans);backdrop-filter:blur(20px);
+    }
+    .has-drop:hover .drop { opacity:1;pointer-events:all;transform:translateY(0); }
+    .drop a { display:block;padding:8px 18px;font-size:.78rem;color:var(--muted); }
+    .drop a:hover { color:var(--neon-cyan);background:rgba(0,212,255,.05); }
+    .drop a::after { display:none!important; }
+
+    /* HERO */
+    #hero { position:relative;height:calc(100vh - 80px - 40px);min-height:520px;overflow:hidden;background:var(--bg); }
+    .slides { display:flex;height:100%;transition:transform .7s cubic-bezier(.4,0,.2,1); }
+    .slide { min-width:100%;height:100%;position:relative;overflow:hidden; }
+    .slide-bg { width:100%;height:100%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px; }
+    .slide-panel {
+      background:linear-gradient(135deg,#0a1628,#060c18);
+      display:flex;align-items:center;justify-content:center;
+      font-size:5rem;color:rgba(0,212,255,.1);overflow:hidden;position:relative;
+    }
+    .slide-panel::before { content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(4,9,15,.7),transparent 50%); }
+    .hero-grid-ov {
+      position:absolute;inset:0;
+      background-image:linear-gradient(rgba(0,212,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.04) 1px,transparent 1px);
+      background-size:50px 50px;pointer-events:none;z-index:1;
+    }
+    .hg { position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0; }
+    .hg1 { width:500px;height:500px;background:radial-gradient(circle,rgba(0,128,255,.14),transparent 70%);top:-100px;left:-100px;animation:hgf 9s ease-in-out infinite; }
+    .hg2 { width:400px;height:400px;background:radial-gradient(circle,rgba(123,47,255,.12),transparent 70%);bottom:-80px;right:-80px;animation:hgf 11s ease-in-out infinite reverse; }
+    @keyframes hgf { 0%,100%{transform:translate(0,0)}50%{transform:translate(25px,-25px)} }
+    .hero-overlay {
+      position:absolute;inset:0;z-index:2;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;padding:0 5%;
+      background:linear-gradient(to bottom,rgba(4,9,15,.3),rgba(4,9,15,.55));
+    }
+    .hero-tag {
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.35);
+      color:var(--neon-cyan);padding:5px 16px;border-radius:50px;
+      font-family:'Rajdhani',sans-serif;font-size:.72rem;font-weight:700;
+      letter-spacing:.22em;text-transform:uppercase;margin-bottom:1.2rem;
+      animation:fadeUp .8s ease both;
+    }
+    .hero-tag::before { content:'';width:6px;height:6px;background:var(--neon-cyan);border-radius:50%;box-shadow:0 0 8px var(--neon-cyan);animation:blink 1.5s ease infinite; }
+    @keyframes blink { 0%,100%{opacity:1}50%{opacity:.3} }
+    .hero-title { font-family:'Orbitron',sans-serif;font-size:clamp(1.8rem,4.5vw,4rem);font-weight:900;color:var(--white);line-height:1.1;margin-bottom:.8rem;animation:fadeUp .9s ease .15s both; }
+    .hero-title .red { color:#e05050; }
+    .hero-title .grad { background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+    .hero-sub { font-size:1rem;color:#a8c4d8;max-width:560px;margin:0 auto 2rem;font-weight:300;line-height:1.8;animation:fadeUp .9s ease .3s both; }
+    .hero-btns { display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp .9s ease .45s both; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)} }
+    .btn-prim {
+      padding:12px 32px;background:var(--grad);background-size:200%;
+      color:var(--bg);border:none;border-radius:5px;
+      font-family:'Rajdhani',sans-serif;font-size:.88rem;font-weight:700;
+      letter-spacing:.14em;text-transform:uppercase;cursor:pointer;
+      box-shadow:0 0 24px rgba(0,212,255,.3);animation:shimmer 3s linear infinite;
+      transition:transform .2s,box-shadow .2s;display:inline-block;
+    }
+    .btn-prim:hover { transform:translateY(-2px);box-shadow:0 0 40px rgba(0,212,255,.55); }
+    @keyframes shimmer { 0%{background-position:0% center}100%{background-position:200% center} }
+    .btn-sec {
+      padding:12px 32px;background:transparent;color:var(--text);
+      border:1px solid rgba(0,212,255,.4);border-radius:5px;
+      font-family:'Rajdhani',sans-serif;font-size:.88rem;font-weight:600;
+      letter-spacing:.14em;text-transform:uppercase;cursor:pointer;
+      transition:all var(--trans);display:inline-block;
+    }
+    .btn-sec:hover { background:rgba(0,212,255,.08);border-color:var(--neon-cyan);color:var(--neon-cyan); }
+    .slide-arr {
+      position:absolute;top:50%;transform:translateY(-50%);z-index:10;
+      width:42px;height:42px;background:rgba(0,212,255,.12);border:1px solid rgba(0,212,255,.35);
+      border-radius:50%;display:flex;align-items:center;justify-content:center;
+      cursor:pointer;color:var(--neon-cyan);font-size:1rem;transition:all var(--trans);
+    }
+    .slide-arr:hover { background:rgba(0,212,255,.25);box-shadow:0 0 20px rgba(0,212,255,.3); }
+    .slide-arr.prev { left:20px; }
+    .slide-arr.next { right:20px; }
+    .slide-dots { position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:10; }
+    .dot { width:8px;height:8px;border-radius:50%;background:rgba(0,212,255,.3);border:1px solid rgba(0,212,255,.4);cursor:pointer;transition:all var(--trans); }
+    .dot.active { background:var(--neon-cyan);box-shadow:0 0 8px var(--neon-cyan); }
+    .watch-videos {
+      position:absolute;bottom:18px;right:80px;z-index:10;
+      font-family:'Rajdhani',sans-serif;font-size:.78rem;font-weight:700;
+      color:var(--neon-cyan);letter-spacing:.15em;text-transform:uppercase;
+      display:flex;align-items:center;gap:6px;
+      border:1px solid rgba(0,212,255,.3);padding:6px 14px;border-radius:4px;
+      background:rgba(0,212,255,.06);transition:all var(--trans);
+    }
+    .watch-videos:hover { background:rgba(0,212,255,.15); }
+
+    /* COMMONS */
+    .sec { position:relative;z-index:1; }
+    .inner { max-width:1200px;margin:0 auto;padding:5rem 5%; }
+    .sec-label { display:inline-flex;align-items:center;gap:10px;font-family:'Rajdhani',sans-serif;font-size:.7rem;font-weight:700;color:var(--neon-cyan);letter-spacing:.3em;text-transform:uppercase;margin-bottom:.7rem; }
+    .sec-label::before { content:'';display:block;width:28px;height:1px;background:var(--neon-cyan);box-shadow:0 0 6px var(--neon-cyan); }
+    .sec-title { font-family:'Orbitron',sans-serif;font-size:clamp(1.4rem,3vw,2.2rem);font-weight:700;color:var(--white);line-height:1.2;margin-bottom:1rem; }
+    .sec-title .acc { background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+    .sec-desc { font-size:.92rem;color:var(--muted);line-height:1.8;max-width:540px;font-weight:300; }
+    .reveal { opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease; }
+    .reveal.vis { opacity:1;transform:none; }
+    .center-head { text-align:center;margin-bottom:3rem; }
+    .center-head .sec-label { justify-content:center; }
+    .center-head .sec-desc { margin:0 auto; }
+
+    /* WELCOME */
+    #welcome { background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%); }
+    .welcome-grid { display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start; }
+    .welcome-text h2 { font-family:'Orbitron',sans-serif;font-size:clamp(1.3rem,2.5vw,2rem);font-weight:700;color:var(--white);margin-bottom:1rem;line-height:1.25; }
+    .welcome-text p { font-size:.9rem;color:var(--muted);line-height:1.85;margin-bottom:1rem; }
+    .vision-box { margin-top:1.5rem;background:rgba(0,212,255,.05);border:1px solid var(--border);border-left:3px solid var(--neon-cyan);padding:1rem 1.2rem;border-radius:0 8px 8px 0;font-size:.88rem;color:var(--muted);line-height:1.75; }
+    .vision-box strong { color:var(--neon-cyan);font-family:'Rajdhani',sans-serif;letter-spacing:.1em;text-transform:uppercase; }
+    .info-cards { display:flex;flex-direction:column;gap:1rem; }
+    .info-card { background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:1.4rem 1.5rem;display:flex;gap:1rem;align-items:flex-start;transition:all var(--trans);cursor:pointer; }
+    .info-card:hover { background:rgba(0,212,255,.05);border-color:var(--border-hi);transform:translateX(5px); }
+    .info-ic { width:44px;height:44px;flex-shrink:0;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem; }
+    .info-card h4 { font-family:'Rajdhani',sans-serif;font-size:.95rem;font-weight:700;color:var(--white);margin-bottom:3px; }
+    .info-card p { font-size:.82rem;color:var(--muted);line-height:1.6; }
+    .read-more { font-family:'Rajdhani',sans-serif;font-size:.72rem;font-weight:700;color:var(--neon-cyan);letter-spacing:.12em;text-transform:uppercase;margin-top:6px;display:inline-block; }
+
+    /* SCHEDULE */
+    #schedule { background:var(--bg2); }
+    .sched-cards { display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem; }
+    .sched-card { border-radius:12px;overflow:hidden;border:1px solid transparent;transition:all var(--trans); }
+    .sched-card:hover { transform:translateY(-6px); }
+    .sched-header { padding:1.5rem;display:flex;align-items:center;gap:12px; }
+    .sched-ico { width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:1.1rem; }
+    .sched-name { font-family:'Orbitron',sans-serif;font-size:.85rem;font-weight:700;color:var(--white);letter-spacing:.05em; }
+    .sched-body { padding:0 1.5rem 1.5rem; }
+    .sched-list { list-style:none;display:flex;flex-direction:column; }
+    .sched-list li { padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12);font-family:'Rajdhani',sans-serif;font-size:.82rem;font-weight:600;color:rgba(255,255,255,.85);display:flex;align-items:center;gap:8px;letter-spacing:.04em;text-transform:uppercase; }
+    .sched-list li:last-child { border-bottom:none; }
+    .sched-list li::before { content:'✓';font-size:.75rem;flex-shrink:0; }
+    .sched-btn { display:block;width:100%;background:rgba(255,255,255,.95);padding:12px;text-align:center;font-family:'Rajdhani',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;border:none;transition:all var(--trans); }
+    .sched-btn:hover { background:var(--white); }
+    .sc-green { background:linear-gradient(145deg,#4a8a00,#3d7200);border-color:rgba(124,181,24,.3); }
+    .sc-green .sched-list li::before { color:#b5f060; }
+    .sc-green .sched-btn { color:#3d7200; }
+    .sc-amber { background:linear-gradient(145deg,#c58000,#a86a00);border-color:rgba(229,168,35,.3); }
+    .sc-amber .sched-list li::before { color:#ffd060; }
+    .sc-amber .sched-btn { color:#a86a00; }
+    .sc-blue { background:linear-gradient(145deg,#0076b0,#005f90);border-color:rgba(41,182,246,.3); }
+    .sc-blue .sched-list li::before { color:#7de0ff; }
+    .sc-blue .sched-btn { color:#005f90; }
+
+    /* TEAM */
+    #team { background:linear-gradient(180deg,var(--bg2),var(--bg)); }
+    .team-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem; }
+    .team-card { background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all var(--trans);cursor:pointer;text-align:center; }
+    .team-card:hover { border-color:var(--border-hi);transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,212,255,.1); }
+    .team-av { height:180px;background:linear-gradient(145deg,#0a1628,#060c18);display:flex;align-items:center;justify-content:center;font-size:4rem;color:rgba(0,212,255,.15);position:relative;overflow:hidden; }
+    .team-av::after { content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(4,9,15,.6),transparent 50%); }
+    .team-body { padding:1.2rem; }
+    .team-name { font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:4px; }
+    .team-role { font-family:'Rajdhani',sans-serif;font-size:.78rem;font-weight:600;color:var(--neon-cyan);letter-spacing:.1em;text-transform:uppercase; }
+
+    /* VALUES */
+    #values { background:var(--bg); }
+    .values-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem; }
+    .val-card { background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:2rem 1.5rem;transition:all var(--trans);cursor:pointer;position:relative;overflow:hidden; }
+    .val-card::before { content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);opacity:0;transition:opacity var(--trans); }
+    .val-card:hover { background:rgba(0,212,255,.04);border-color:var(--border-hi);transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,212,255,.08); }
+    .val-card:hover::before { opacity:1; }
+    .val-icon { font-size:2rem;margin-bottom:1rem;display:block; }
+    .val-card h4 { font-family:'Orbitron',sans-serif;font-size:.82rem;font-weight:600;color:var(--white);margin-bottom:.75rem; }
+    .val-card p { font-size:.83rem;color:var(--muted);line-height:1.7; }
+
+    /* ACHIEVEMENTS */
+    #achievements { background:var(--bg2); }
+    .ach-wrap { overflow:hidden;position:relative; }
+    .ach-wrap::before,.ach-wrap::after { content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none; }
+    .ach-wrap::before { left:0;background:linear-gradient(90deg,var(--bg2),transparent); }
+    .ach-wrap::after  { right:0;background:linear-gradient(-90deg,var(--bg2),transparent); }
+    .ach-track { display:flex;gap:1.2rem;animation:scrollLeft 25s linear infinite;width:max-content; }
+    .ach-track:hover { animation-play-state:paused; }
+    @keyframes scrollLeft { from{transform:translateX(0)}to{transform:translateX(-50%)} }
+    .ach-card { background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:1.5rem;width:240px;flex-shrink:0;text-align:center;transition:border-color var(--trans); }
+    .ach-card:hover { border-color:var(--border-hi); }
+    .ach-medal { font-size:2.2rem;margin-bottom:.75rem;display:block; }
+    .ach-title { font-family:'Rajdhani',sans-serif;font-size:.88rem;font-weight:700;color:var(--white);margin-bottom:4px; }
+    .ach-sub { font-size:.76rem;color:var(--muted); }
+
+    /* CONTACT */
+    #contact { background:linear-gradient(180deg,var(--bg2),var(--bg)); }
+    .contact-grid { display:grid;grid-template-columns:1fr 1.4fr;gap:3rem;align-items:start; }
+    .contact-info h3 { font-family:'Orbitron',sans-serif;font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:1.5rem; }
+    .c-item { display:flex;gap:14px;align-items:flex-start;margin-bottom:1.5rem; }
+    .c-ic { width:42px;height:42px;flex-shrink:0;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem; }
+    .c-item h5 { font-family:'Rajdhani',sans-serif;font-size:.72rem;font-weight:700;color:var(--neon-cyan);letter-spacing:.18em;text-transform:uppercase;margin-bottom:3px; }
+    .c-item p { font-size:.88rem;color:var(--muted);line-height:1.6; }
+    .c-item a { color:var(--muted);transition:color var(--trans); }
+    .c-item a:hover { color:var(--neon-cyan); }
+    .contact-form { background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:2rem; }
+    .contact-form h3 { font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:600;color:var(--white);margin-bottom:1.5rem; }
+    .form-row { display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem; }
+    .ff { display:flex;flex-direction:column;gap:5px; }
+    .ff label { font-family:'Rajdhani',sans-serif;font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:.15em;text-transform:uppercase; }
+    .ff input,.ff textarea { background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:6px;padding:10px 14px;color:var(--text);font-family:'Inter',sans-serif;font-size:.88rem;outline:none;transition:border-color var(--trans); }
+    .ff input:focus,.ff textarea:focus { border-color:var(--neon-cyan); }
+    .ff input::placeholder,.ff textarea::placeholder { color:var(--muted); }
+    .ff textarea { resize:vertical;min-height:110px; }
+    .form-submit { width:100%;padding:13px;background:linear-gradient(90deg,#4a8a00,#3d7200);border:none;border-radius:6px;color:var(--white);font-family:'Rajdhani',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all var(--trans);margin-top:.5rem; }
+    .form-submit:hover { filter:brightness(1.15);box-shadow:0 0 20px rgba(124,181,24,.35); }
+
+    /* FOOTER */
+    footer { background:var(--navy);border-top:1px solid rgba(0,212,255,.12);padding:3.5rem 5% 1.5rem; }
+    .footer-grid { max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:3rem;margin-bottom:2.5rem; }
+    .footer-desc { font-size:.83rem;color:#6b8fa3;line-height:1.8;max-width:260px;margin-top:1rem; }
+    .f-social { display:flex;gap:8px;margin-top:1.2rem; }
+    .f-social a { width:32px;height:32px;background:rgba(255,255,255,.05);border:1px solid rgba(0,212,255,.2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.78rem;color:#6b8fa3;transition:all var(--trans); }
+    .f-social a:hover { border-color:var(--neon-cyan);color:var(--neon-cyan);background:rgba(0,212,255,.08); }
+    .footer-col h4 { font-family:'Rajdhani',sans-serif;font-size:.72rem;font-weight:700;color:var(--white);letter-spacing:.2em;text-transform:uppercase;margin-bottom:1.2rem; }
+    .f-links { list-style:none;display:flex;flex-direction:column;gap:.6rem; }
+    .f-links a { font-size:.83rem;color:#6b8fa3;transition:color var(--trans); }
+    .f-links a:hover { color:var(--neon-cyan); }
+    .f-contact p { font-size:.83rem;color:#6b8fa3;line-height:1.9; }
+    .f-contact a { color:#6b8fa3;transition:color var(--trans); }
+    .f-contact a:hover { color:var(--neon-cyan); }
+    .footer-bottom { max-width:1200px;margin:0 auto;padding-top:1.5rem;border-top:1px solid rgba(0,212,255,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem; }
+    .footer-copy { font-size:.78rem;color:#4a6a7a; }
+    .footer-copy span { color:var(--neon-cyan); }
+
+    /* RESPONSIVE */
+    @media(max-width:1024px){
+      .values-grid{grid-template-columns:repeat(2,1fr);}
+      .footer-grid{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:768px){
+      .nav-links{display:none;}
+      .welcome-grid{grid-template-columns:1fr;}
+      .sched-cards{grid-template-columns:1fr;}
+      .team-grid{grid-template-columns:repeat(2,1fr);}
+      .values-grid{grid-template-columns:1fr 1fr;}
+      .contact-grid{grid-template-columns:1fr;}
+      .footer-grid{grid-template-columns:1fr;}
+      .form-row{grid-template-columns:1fr;}
+    }
+    @media(max-width:480px){
+      .team-grid{grid-template-columns:1fr;}
+      .values-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div id="topbar">
+  <div class="topbar-phone">
+    <span>📞</span>
+    CALL NOW :&nbsp;<strong>+91 995 964 6165</strong>&nbsp;– SIMHADRI &nbsp;|&nbsp; <strong>+91 970 499 4994</strong>&nbsp;– SRINIVAS
+  </div>
+  <div class="topbar-social">
+    <a href="https://twitter.com" title="Twitter">𝕏</a>
+    <a href="https://www.youtube.com/channel/UCoKNzWrww4202TyFZu5ZarA" title="YouTube">▶</a>
+    <a href="https://www.facebook.com/proskaters.shivajipark" title="Facebook">ƒ</a>
+    <a href="#" title="LinkedIn">in</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="logo-badge">
+      <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="26" cy="26" r="24" fill="#f5f5f5" stroke="#ccc" stroke-width="1"/>
+        <circle cx="26" cy="26" r="22" fill="none" stroke="#1a3060" stroke-width="1.5"/>
+        <path d="M10 26 Q18 16 26 20 Q34 16 42 26" stroke="#1a3060" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M12 28 Q20 18 26 22 Q32 18 40 28" stroke="#2e5da0" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.6"/>
+        <ellipse cx="26" cy="28" rx="4" ry="5" fill="#1a3060"/>
+        <path d="M24 32 L22 38 M28 32 L30 38" stroke="#1a3060" stroke-width="1.5" stroke-linecap="round"/>
+        <ellipse cx="21" cy="39" rx="3" ry="1.2" fill="#1a3060"/>
+        <ellipse cx="31" cy="39" rx="3" ry="1.2" fill="#1a3060"/>
+        <text font-family="Arial" font-size="4.5" font-weight="bold" fill="#1a3060" text-anchor="middle">
+          <textPath href="#arcpath" startOffset="50%">I . A . R . S . A</textPath>
+        </text>
+        <defs><path id="arcpath" d="M 6,26 A 20,20 0 0,1 46,26"/></defs>
+        <text x="26" y="48" font-family="Arial" font-size="3.2" font-weight="bold" fill="#1a3060" text-anchor="middle" letter-spacing="0.5">SKATING ACADEMY</text>
+        <rect x="22" y="9" width="8" height="2" fill="#FF9933" rx="0.5"/>
+        <rect x="22" y="11" width="8" height="2" fill="#ffffff"/>
+        <rect x="22" y="13" width="8" height="2" fill="#138808" rx="0.5"/>
+        <circle cx="26" cy="12" r="1.2" fill="#000080"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <div class="line1">Indian Amateur</div>
+      <div class="line2">Roller Skating Academy</div>
+      <div class="line3">Visakhapatnam · IARSA</div>
+    </div>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li class="has-drop">
+      <a href="#welcome">About Us</a>
+      <div class="drop">
+        <a href="#welcome">Who We Are</a>
+        <a href="#team">Our Coaches</a>
+        <a href="#contact">Our Location</a>
+      </div>
+    </li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#achievements">Achivements</a></li>
+    <li class="has-drop">
+      <a href="#gallery">Gallery</a>
+      <div class="drop">
+        <a href="#">Photos</a>
+        <a href="https://www.youtube.com/channel/UCoKNzWrww4202TyFZu5ZarA" target="_blank">Videos</a>
+      </div>
+    </li>
+    <li><a href="#">Media</a></li>
+    <li><a href="#contact">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO SLIDER -->
+<section id="home" class="sec">
+  <div id="hero">
+    <div class="hero-grid-ov"></div>
+    <div class="hg hg1"></div>
+    <div class="hg hg2"></div>
+    <div class="slides" id="slider">
+
+      <div class="slide">
+        <div class="slide-bg">
+          <div class="slide-panel">⛸</div>
+          <div class="slide-panel">🏅</div>
+          <div class="slide-panel">🛼</div>
+        </div>
+        <div class="hero-overlay">
+          <div class="hero-tag">Visakhapatnam's Premier Skating Academy</div>
+          <h1 class="hero-title">Indian Amateur<br/><span class="red">Roller Skating</span><br/><span class="grad">Academy</span></h1>
+          <p class="hero-sub">Nurturing champions at Shivaji Park, MVP Colony, Visakhapatnam. Founded by S. Lakhaman Rao — All India National Champion 2005.</p>
+          <div class="hero-btns">
+            <a href="#schedule" class="btn-prim">View Schedule</a>
+            <a href="#welcome" class="btn-sec">About Us →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-bg">
+          <div class="slide-panel">🎨</div>
+          <div class="slide-panel">⚡</div>
+          <div class="slide-panel">🏆</div>
+        </div>
+        <div class="hero-overlay">
+          <div class="hero-tag">Beginners · Juniors Artistic · Senior Artistic</div>
+          <h1 class="hero-title">Train with<br/><span class="grad">Certified</span><br/>Coaches</h1>
+          <p class="hero-sub">Morning and evening batches, six days a week. Classes for all ages and skill levels at our Shivaji Park skating ring.</p>
+          <div class="hero-btns">
+            <a href="#schedule" class="btn-prim">Our Schedule</a>
+            <a href="#team" class="btn-sec">Meet the Team →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-bg">
+          <div class="slide-panel">🥇</div>
+          <div class="slide-panel">🌏</div>
+          <div class="slide-panel">🎖</div>
+        </div>
+        <div class="hero-overlay">
+          <div class="hero-tag">District · State · National · International</div>
+          <h1 class="hero-title">A Legacy of<br/><span class="grad">Achievement</span></h1>
+          <p class="hero-sub">Our students have won medals and championships at every level. Ethics and safety are the foundation of everything we do.</p>
+          <div class="hero-btns">
+            <a href="#achievements" class="btn-prim">Our Achievements</a>
+            <a href="#contact" class="btn-sec">Contact Us →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <button class="slide-arr prev" id="prevBtn">&#8592;</button>
+    <button class="slide-arr next" id="nextBtn">&#8594;</button>
+    <div class="slide-dots" id="dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+    <a href="https://www.youtube.com/channel/UCoKNzWrww4202TyFZu5ZarA" class="watch-videos" target="_blank">▶ Watch More Videos</a>
+  </div>
+</section>
+
+<!-- WELCOME -->
+<section id="welcome" class="sec">
+  <div class="inner">
+    <div class="welcome-grid reveal">
+      <div class="welcome-text">
+        <div class="sec-label">About IARSA</div>
+        <h2>Welcome to IARSA<br/>Skating Academy</h2>
+        <p>Welcome to Indian Amateur Roller Skating Academy. The academy was founded by <strong style="color:var(--white)">S. Lakhaman Rao garu</strong>. The skating academy is dedicated to developing skating talent at the grassroots level with a strong focus on ethics, discipline, and safety.</p>
+        <p>Our students have gone on to achieve medals — Gold, Silver, and Bronze — along with certificates and championships at International, National, State and District level competitions.</p>
+        <div class="vision-box">
+          <strong>Our Vision</strong><br/>
+          To provide quality skating instruction in a safe, fun and encouraging environment, and to produce world-class athletes who represent India with pride on every stage.
+        </div>
+      </div>
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="info-ic">🏅</div>
+          <div>
+            <h4>We Who Are?</h4>
+            <p>Amateur Roller Skating Academy was founded by S. Lakhaman Rao Garu, who achieved the All India National Roller Skating Championship – 2005.</p>
+            <span class="read-more">Read more →</span>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-ic">📍</div>
+          <div>
+            <h4>Where We Are</h4>
+            <p>Indian Amateur Roller Skating Academy is located at M.V.P Colony, Shivaji Park, Visakhapatnam, Andhra Pradesh, India.</p>
+            <span class="read-more">Read more →</span>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-ic">📅</div>
+          <div>
+            <h4>Schedule</h4>
+            <p>All students joined in skating classes, lessons and programs must follow their timings as mentioned in our schedule.</p>
+            <span class="read-more">Read more →</span>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-ic">🥇</div>
+          <div>
+            <h4>Achivements</h4>
+            <p>IARSA students have achieved numerous medals (Gold, Silver, Bronze), certificates and championships at all competition levels.</p>
+            <span class="read-more">Read more →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule" class="sec">
+  <div class="inner">
+    <div class="center-head reveal">
+      <div class="sec-label">Training Timings</div>
+      <h2 class="sec-title">IARSA Skating Academy <span class="acc">Schedule</span></h2>
+      <p class="sec-desc">Select your class level and join us at Shivaji Park, MVP Colony, Visakhapatnam.</p>
+    </div>
+    <div class="sched-cards reveal" style="margin-top:3rem">
+      <div class="sched-card sc-green">
+        <div class="sched-header">
+          <div class="sched-ico">🧒</div>
+          <div class="sched-name">Beginners</div>
+        </div>
+        <div class="sched-body">
+          <ul class="sched-list">
+            <li>Monday – Holiday</li>
+            <li>Tuesday 5:00 – 6:30 AM &amp; PM</li>
+            <li>Wednesday 5:00 – 6:30 AM &amp; PM</li>
+            <li>Thursday – Holiday</li>
+            <li>Friday 5:00 – 6:30 AM &amp; PM</li>
+            <li>Saturday 5:00 – 6:30 AM &amp; PM</li>
+            <li>Sunday 5:00 – 6:30 AM &amp; PM</li>
+          </ul>
+        </div>
+        <button class="sched-btn">Select This Plan</button>
+      </div>
+      <div class="sched-card sc-amber">
+        <div class="sched-header">
+          <div class="sched-ico">🎨</div>
+          <div class="sched-name">Juniors Artistic</div>
+        </div>
+        <div class="sched-body">
+          <ul class="sched-list">
+            <li>Monday 4:00 – 5:30 PM</li>
+            <li>Tuesday 4:00 – 5:30 PM</li>
+            <li>Wednesday 4:00 – 5:30 PM</li>
+            <li>Thursday 4:00 – 5:30 PM</li>
+            <li>Friday 4:00 – 5:30 PM</li>
+            <li>Saturday 5:00–8:30 AM &amp; 4:00–5:30 PM</li>
+            <li>Sunday 5:00–8:30 AM &amp; 4:00–5:30 PM</li>
+          </ul>
+        </div>
+        <button class="sched-btn">Select This Plan</button>
+      </div>
+      <div class="sched-card sc-blue">
+        <div class="sched-header">
+          <div class="sched-ico">⭐</div>
+          <div class="sched-name">Senior Artistic</div>
+        </div>
+        <div class="sched-body">
+          <ul class="sched-list">
+            <li>Monday 6:00 – 8:30 PM</li>
+            <li>Tuesday 6:00 – 8:30 PM</li>
+            <li>Wednesday 6:00 – 8:30 PM</li>
+            <li>Thursday 6:00 – 8:30 PM</li>
+            <li>Friday 6:00 – 8:30 PM</li>
+            <li>Saturday 5:00–8:30 AM &amp; 6:00–8:30 PM</li>
+            <li>Sunday 5:00–8:30 AM &amp; 6:00–8:30 PM</li>
+          </ul>
+        </div>
+        <button class="sched-btn">Select This Plan</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="sec">
+  <div class="inner">
+    <div class="center-head reveal">
+      <div class="sec-label">Our People</div>
+      <h2 class="sec-title">IARSA <span class="acc">Dedicated Team</span></h2>
+      <p class="sec-desc">Meet the leadership and coaching staff who make IARSA great.</p>
+    </div>
+    <div class="team-grid reveal" style="margin-top:3rem">
+      <div class="team-card">
+        <div class="team-av">👩‍💼</div>
+        <div class="team-body">
+          <div class="team-name">Smt. T. Saraswathi Devi</div>
+          <div class="team-role">President</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-av">🏆</div>
+        <div class="team-body">
+          <div class="team-name">S. Lakshman Rao</div>
+          <div class="team-role">Secretary &amp; Founder</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-av">🛼</div>
+        <div class="team-body">
+          <div class="team-name">Simhadri</div>
+          <div class="team-role">Coach</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-av">⛸</div>
+        <div class="team-body">
+          <div class="team-name">Srinivas</div>
+          <div class="team-role">Coach</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section id="values" class="sec">
+  <div class="inner">
+    <div class="center-head reveal">
+      <div class="sec-label">What We Offer</div>
+      <h2 class="sec-title">Why Choose <span class="acc">IARSA?</span></h2>
+    </div>
+    <div class="values-grid reveal" style="margin-top:3rem">
+      <div class="val-card">
+        <span class="val-icon">🎯</span>
+        <h4>Our Values</h4>
+        <p>The Indian Amateur Roller Skating Academy mission is to provide quality skating instruction in a safe, fun and encouraging environment for skaters of all ages and abilities.</p>
+      </div>
+      <div class="val-card">
+        <span class="val-icon">📚</span>
+        <h4>Our Classes</h4>
+        <p>We offer beginner through advanced skating classes for all groups — Beginners, Juniors &amp; Senior Adults. Learn roller skating as simply and as fun as possible!</p>
+      </div>
+      <div class="val-card">
+        <span class="val-icon">👨‍🏫</span>
+        <h4>Our Coaches</h4>
+        <p>Everyone deserves the best possible teachers. That's why all of our instructors are certified professionals with years of competitive and coaching experience.</p>
+      </div>
+      <div class="val-card">
+        <span class="val-icon">📍</span>
+        <h4>Our Skating Location</h4>
+        <p>The Skating Ring of IARSA is at Shivaji Park, MVP Colony, Visakhapatnam, Andhra Pradesh — fully equipped for training at every level.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" class="sec">
+  <div class="inner" style="padding-bottom:2rem">
+    <div class="center-head reveal">
+      <div class="sec-label">Hall of Fame</div>
+      <h2 class="sec-title">Our <span class="acc">Achievements</span></h2>
+      <p class="sec-desc">IARSA students have won medals at District, State, National and International competitions.</p>
+    </div>
+  </div>
+  <div class="ach-wrap">
+    <div class="ach-track">
+      <div class="ach-card"><span class="ach-medal">🥇</span><div class="ach-title">National Championship</div><div class="ach-sub">Gold Medal · Speed Skating</div></div>
+      <div class="ach-card"><span class="ach-medal">🥈</span><div class="ach-title">State Championship</div><div class="ach-sub">Silver Medal · Artistic</div></div>
+      <div class="ach-card"><span class="ach-medal">🥉</span><div class="ach-title">District Level</div><div class="ach-sub">Bronze Medal · Junior</div></div>
+      <div class="ach-card"><span class="ach-medal">🌏</span><div class="ach-title">International Meet</div><div class="ach-sub">Certificate of Excellence</div></div>
+      <div class="ach-card"><span class="ach-medal">🏆</span><div class="ach-title">All India Championship</div><div class="ach-sub">S. Lakhaman Rao · 2005</div></div>
+      <div class="ach-card"><span class="ach-medal">🎖</span><div class="ach-title">State Games</div><div class="ach-sub">Gold Medal · Senior Artistic</div></div>
+      <div class="ach-card"><span class="ach-medal">🥇</span><div class="ach-title">South Zone</div><div class="ach-sub">Gold Medal · Artistic</div></div>
+      <div class="ach-card"><span class="ach-medal">🏅</span><div class="ach-title">Junior Nationals</div><div class="ach-sub">Multiple Medals Won</div></div>
+      <!-- Duplicate for infinite loop -->
+      <div class="ach-card"><span class="ach-medal">🥇</span><div class="ach-title">National Championship</div><div class="ach-sub">Gold Medal · Speed Skating</div></div>
+      <div class="ach-card"><span class="ach-medal">🥈</span><div class="ach-title">State Championship</div><div class="ach-sub">Silver Medal · Artistic</div></div>
+      <div class="ach-card"><span class="ach-medal">🥉</span><div class="ach-title">District Level</div><div class="ach-sub">Bronze Medal · Junior</div></div>
+      <div class="ach-card"><span class="ach-medal">🌏</span><div class="ach-title">International Meet</div><div class="ach-sub">Certificate of Excellence</div></div>
+      <div class="ach-card"><span class="ach-medal">🏆</span><div class="ach-title">All India Championship</div><div class="ach-sub">S. Lakhaman Rao · 2005</div></div>
+      <div class="ach-card"><span class="ach-medal">🎖</span><div class="ach-title">State Games</div><div class="ach-sub">Gold Medal · Senior Artistic</div></div>
+      <div class="ach-card"><span class="ach-medal">🥇</span><div class="ach-title">South Zone</div><div class="ach-sub">Gold Medal · Artistic</div></div>
+      <div class="ach-card"><span class="ach-medal">🏅</span><div class="ach-title">Junior Nationals</div><div class="ach-sub">Multiple Medals Won</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec">
+  <div class="inner">
+    <div class="reveal" style="margin-bottom:3rem">
+      <div class="sec-label">Get In Touch</div>
+      <h2 class="sec-title">Contact <span class="acc">Us</span></h2>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <h3>Contact us</h3>
+        <div class="c-item">
+          <div class="c-ic">🏠</div>
+          <div>
+            <h5>Address</h5>
+            <p>Indian Amateur Roller Skating Academy,<br/>Shivaji Park, MVP Colony,<br/>Visakhapatnam, Andhra Pradesh</p>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-ic">📞</div>
+          <div>
+            <h5>Phone</h5>
+            <p>Simhadri : <a href="tel:+919959646165">+91 99596 46165</a><br/>Srinivas : <a href="tel:+919704994994">+91 97049 94994</a></p>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-ic">✉️</div>
+          <div>
+            <h5>Email</h5>
+            <p><a href="mailto:iarsaskatingacademy@gmail.com">iarsaskatingacademy@gmail.com</a><br/><a href="http://indiaskating.com">http://indiaskating.com</a></p>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem;display:flex;gap:10px">
+          <a href="https://www.facebook.com/proskaters.shivajipark" style="background:rgba(0,212,255,.08);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-family:'Rajdhani',sans-serif;font-size:.78rem;font-weight:600;color:var(--neon-cyan);letter-spacing:.08em;transition:background var(--trans)">ƒ Follow on Facebook</a>
+          <a href="https://www.youtube.com/channel/UCoKNzWrww4202TyFZu5ZarA" style="background:rgba(0,212,255,.08);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-family:'Rajdhani',sans-serif;font-size:.78rem;font-weight:600;color:var(--neon-cyan);letter-spacing:.08em;transition:background var(--trans)">▶ Follow on YouTube</a>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Send us a Message</h3>
+        <div class="form-row">
+          <div class="ff"><label>Your Name</label><input type="text" placeholder="Full name" /></div>
+          <div class="ff"><label>Your Email</label><input type="email" placeholder="email@example.com" /></div>
+        </div>
+        <div class="ff" style="margin-bottom:1rem">
+          <label>Your Message</label>
+          <textarea placeholder="Write message here..."></textarea>
+        </div>
+        <button class="form-submit" id="sendBtn">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="nav-logo" style="margin-bottom:.5rem">
+        <div class="logo-badge" style="width:50px;height:50px">
+          <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="26" cy="26" r="24" fill="#f5f5f5" stroke="#ccc" stroke-width="1"/>
+            <circle cx="26" cy="26" r="22" fill="none" stroke="#1a3060" stroke-width="1.5"/>
+            <path d="M10 26 Q18 16 26 20 Q34 16 42 26" stroke="#1a3060" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <ellipse cx="26" cy="28" rx="4" ry="5" fill="#1a3060"/>
+            <path d="M24 32 L22 38 M28 32 L30 38" stroke="#1a3060" stroke-width="1.5" stroke-linecap="round"/>
+            <ellipse cx="21" cy="39" rx="3" ry="1.2" fill="#1a3060"/>
+            <ellipse cx="31" cy="39" rx="3" ry="1.2" fill="#1a3060"/>
+            <rect x="22" y="9" width="8" height="2" fill="#FF9933" rx="0.5"/>
+            <rect x="22" y="11" width="8" height="2" fill="#ffffff"/>
+            <rect x="22" y="13" width="8" height="2" fill="#138808" rx="0.5"/>
+            <circle cx="26" cy="12" r="1.2" fill="#000080"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="line1">Indian Amateur</div>
+          <div class="line2">Roller Skating Academy</div>
+        </div>
+      </div>
+      <p class="footer-desc">Dedicated to developing world-class skating talent at Shivaji Park, MVP Colony, Visakhapatnam, Andhra Pradesh.</p>
+      <div class="f-social">
+        <a href="https://twitter.com">𝕏</a>
+        <a href="https://www.youtube.com/channel/UCoKNzWrww4202TyFZu5ZarA">▶</a>
+        <a href="https://www.facebook.com/proskaters.shivajipark">ƒ</a>
+        <a href="#">in</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="f-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#welcome">About Us</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#achievements">Achivements</a></li>
+        <li><a href="#team">Our Coaches</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Gallery</h4>
+      <ul class="f-links">
+        <li><a href="#">Photos</a></li>
+        <li><a href="https://www.youtube.com/channel/UCoKNzWrww4202TyFZu5ZarA" target="_blank">Videos</a></li>
+        <li><a href="#">Media Coverage</a></li>
+        <li><a href="#">Events</a></li>
+      </ul>
+    </div>
+    <div class="footer-col f-contact">
+      <h4>Contact Details</h4>
+      <p>
+        📞 <a href="tel:+919959646165">+91 995 964 6165</a><br/>
+        📞 <a href="tel:+919704994994">+91 970 499 4994</a><br/><br/>
+        ✉️ <a href="mailto:iarsaskatingacademy@gmail.com">iarsaskatingacademy@gmail.com</a><br/><br/>
+        📍 Shivaji Park, MVP Colony,<br/>Visakhapatnam, A.P
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2016 <span>Indian Amateur Roller Skating Academy</span>. All rights reserved.</div>
+    <div class="footer-copy" style="color:#2a4a5a">Visakhapatnam · Andhra Pradesh · India</div>
+  </div>
+</footer>
+
+<script>
+  // NAV SCROLL
+  const nb = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nb.classList.toggle('scrolled', scrollY > 40));
+
+  // HERO SLIDER
+  const slider = document.getElementById('slider');
+  const dotsEl = document.querySelectorAll('.dot');
+  let cur = 0, tot = 3, auto;
+  function goTo(n) {
+    cur = (n + tot) % tot;
+    slider.style.transform = `translateX(-${cur * 100}%)`;
+    dotsEl.forEach((d,i) => d.classList.toggle('active', i === cur));
+  }
+  document.getElementById('prevBtn').onclick = () => { goTo(cur - 1); resetAuto(); };
+  document.getElementById('nextBtn').onclick = () => { goTo(cur + 1); resetAuto(); };
+  dotsEl.forEach((d,i) => d.addEventListener('click', () => { goTo(i); resetAuto(); }));
+  function resetAuto() { clearInterval(auto); auto = setInterval(() => goTo(cur + 1), 5000); }
+  resetAuto();
+
+  // SCROLL REVEAL
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // ACTIVE NAV
+  window.addEventListener('scroll', () => {
+    const sections = ['home','welcome','schedule','team','values','achievements','contact'];
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && scrollY >= el.offsetTop - 120) current = id;
+    });
+    document.querySelectorAll('.nav-links > li > a').forEach(a => {
+      const href = (a.getAttribute('href') || '').replace('#','');
+      a.classList.toggle('active', href === current);
+    });
+  });
+
+  // SCHEDULE BTN
+  document.querySelectorAll('.sched-btn').forEach(btn => {
+    btn.addEventListener('click', () => document.getElementById('contact').scrollIntoView({behavior:'smooth'}));
+  });
+
+  // FORM SUBMIT
+  document.getElementById('sendBtn').addEventListener('click', function(e) {
+    e.preventDefault();
+    this.textContent = '✓ Message Sent!';
+    this.style.background = 'linear-gradient(90deg,#00d4ff,#0080ff)';
+    this.style.color = '#04090f';
+    setTimeout(() => {
+      this.textContent = 'Send Message';
+      this.style.cssText = '';
+    }, 3000);
+  });
+</script>
+</body>
+</html>
